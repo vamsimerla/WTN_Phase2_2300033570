@@ -1,0 +1,50 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/novacart_order?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        max.block.ms: 1500
+        request.timeout.ms: 1500
+
+novacart:
+  inventory-service-url: ${INVENTORY_SERVICE_URL:http://localhost:8084}
+  payment-service-url: ${PAYMENT_SERVICE_URL:http://localhost:8087}
+  delivery-service-url: ${DELIVERY_SERVICE_URL:http://localhost:8088}
+  cart-service-url: ${CART_SERVICE_URL:http://localhost:8085}
+  notification-service-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8089}
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:true}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      orderOrchestration:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

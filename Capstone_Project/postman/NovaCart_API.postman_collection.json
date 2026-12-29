@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "NovaCart E-Commerce Microservices API",
+    "description": "WTN Java Full Stack Phase 2 Capstone — Vamsi Merla. All requests route through Spring Cloud API Gateway (http://localhost:8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login (Customer Demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"vamsi@novacart.local\",\n  \"password\": \"Customer@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login (Admin Demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@novacart.local\",\n  \"password\": \"Admin@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Catalog - List Products (Search & Sort)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products?sort=price_desc&page=0&size=8"
+      }
+    },
+    {
+      "name": "Catalog - Featured Products",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/featured"
+      }
+    },
+    {
+      "name": "Catalog - Categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "Cart - Get Customer Cart",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+        "url": "{{baseUrl}}/api/cart/{{userId}}"
+      }
+    },
+    {
+      "name": "Cart - Add Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/cart/{{userId}}/items",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1,\n  \"productName\": \"Artisan Ceramic Pour-Over Set\",\n  \"productSku\": \"NC-HL-001\",\n  \"imageUrl\": \"/images/ceramic-pour-over.jpg\",\n  \"unitPrice\": 5499,\n  \"quantity\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Orders - Customer History",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+        "url": "{{baseUrl}}/api/orders/user/{{userId}}"
+      }
+    },
+    {
+      "name": "Inventory - Low Stock Alerts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/inventory/low-stock"
+      }
+    },
+    {
+      "name": "Delivery - Track by Order",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/deliveries/order/1"
+      }
+    }
+  ]
+}
